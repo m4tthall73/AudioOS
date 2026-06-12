@@ -18,9 +18,8 @@ endif()
 find_package(hidapi REQUIRED)
 
 # Collect and compile the HeadsetControl library files
-file(GLOB_RECURSE LIB_SOURCES "lib/*.cpp")
-file(GLOB_RECURSE LIB_HEADERS "lib/*.hpp" "lib/*.h")
-add_library(headsetcontrol_lib STATIC ${LIB_SOURCES} ${LIB_HEADERS})
+add_subdirectory(lib)
+add_library(headsetcontrol_lib STATIC ${LIBRARY_SOURCES} ${LIBRARY_HEADERS})
 target_include_directories(headsetcontrol_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/lib
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/devices
@@ -34,5 +33,5 @@ set(CMAKE_RC_FLAGS "${CMAKE_RC_FLAGS} -I${CMAKE_CURRENT_SOURCE_DIR}/assets")
 
 # AudioOS Executable
 add_executable(audio_os src/audio_os_tray.cpp ${WIN_RESOURCES})
-target_link_libraries(audio_os PRIVATE headsetcontrol_lib setupapi shell32 ole32 uuid)
+target_link_libraries(audio_os PRIVATE headsetcontrol_lib setupapi shell32 ole32 uuid gdiplus advapi32)
 set_target_properties(audio_os PROPERTIES WIN32_EXECUTABLE TRUE)
