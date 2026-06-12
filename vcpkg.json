@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "audio-os",
+  "version-string": "1.0.0",
+  "description": "Background system tray audio router for SteelSeries headsets.",
+  "builtin-baseline": "3426db05b996481ca31e95fff3734cf23e0f51bc",
+  "dependencies": [
+    "hidapi"
+  ]
+}
